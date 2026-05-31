@@ -1,0 +1,41 @@
+IS 303 - A05 CRC Cards
+Ellie Meredith
+Context: Playlist (B)
+
+==================================================
+CLASS: Song
+==================================================
+RESPONSIBILITIES                         | COLLABORATORS
+-----------------------------------------|-------------
+Knows its title                          |
+Knows its artist                         |
+Knows its duration in minutes            |
+Knows its genre                          |
+Can check if it is over 5 minutes long   |
+Can display itself as a formatted string |
+
+==================================================
+CLASS: Playlist
+==================================================
+RESPONSIBILITIES                                   | COLLABORATORS
+---------------------------------------------------|-------------
+Knows its name                                     |
+Tracks the songs in the playlist (list)            | Song
+Can add a Song object to the playlist              | Song
+Can remove a song by title                         | Song
+Can calculate total duration of all songs          | Song
+Can find the longest song                          | Song
+Can return songs filtered by genre                 | Song
+Can return the number of songs                     | Song
+Can display the full playlist                      | Song
+
+==================================================
+DESIGN NOTES
+==================================================
+Relationship: Playlist "has a" list of Song objects (composition).
+Playlist loops through Song objects and calls their attributes
+and methods to build output. Song does not know about Playlist.
+
+Responsibilities are split so neither class does everything:
+Song handles its own data and display.
+Playlist handles collection-level logic like totals and filtering.
